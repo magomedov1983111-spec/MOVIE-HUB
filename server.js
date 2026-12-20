@@ -47,6 +47,8 @@ const COUNTRY_NAMES = {
 };
 
 function detectSearchProvider() {
+  if (process.env.LANGSEARCH_API_KEY) return 'langsearch';
+  if (process.env.FIRECRAWL_API_KEY) return 'firecrawl';
   if (process.env.TAVILY_API_KEY) return 'tavily';
   if (process.env.SERPER_API_KEY) return 'serper';
   if (process.env.BRAVE_API_KEY) return 'brave';
@@ -180,15 +182,15 @@ async function filmResearcher(title, year, type) {
   return findings;
 }
 
-// 4. Интернет-исследователь (Tavily / Serper / Brave — только через серверный ключ)
+// 4. Интернет-исследователь (LangSearch / Firecrawl / Tavily / Serper / Brave)
 async function webResearcher(title, year, country) {
   const provider = detectSearchProvider();
   if (provider === 'none') {
     return {
       ok: false,
       provider: 'none',
-      results: [],
-      warning: 'Поисковый API не настроен. Добавь TAVILY_API_KEY, SERPER_API_KEY или BRAVE_API_KEY в .env.'
+results: [],
+warning: 'Поисковый API не настроен. Добавь LANGSEARCH_API_KEY, FIRECRAWL_API_KEY, TAVILY_API_KEY, SERPER_API_KEY или BRAVE_API_KEY в настройки сервера.'
     };
   }
 
@@ -200,6 +202,50 @@ async function webResearcher(title, year, country) {
       : `"${title}"${yearPart} where to watch streaming ${countryName} Netflix Prime Disney Max Crunchyroll Plex Pluto YouTube`;
 
   try {
+    if (provider === 'langsearch') {
+      const res = await fetchWithTimeout('https://api.langsearch.com/v1/web-search', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.LANGSEARCH_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          query,
+          count: 6,
+          contents: { text: true }
+        })
+      }, 20000);
+
+      if (!res.ok) throw Error('LangSearch HTTP ' + res.status);
+      const data = await res.json();
+      const results = (data.data?.webPages?.value || []).map(r => ({
+        title: r.name || r.url,
+        url: r.url,
+        snippet: r.text || r.snippet || ''
+      }));
+      return { ok: true, provider, results };
+    }
+
+    if (provider === 'firecrawl') {
+      const res = await fetchWithTimeout('https://api.firecrawl.dev/v2/search', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.FIRECRAWL_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ query, limit: 6 })
+      }, 20000);
+
+      if (!res.ok) throw Error('Firecrawl HTTP ' + res.status);
+      const data = await res.json();
+      const results = (data.data?.web || []).map(r => ({
+        title: r.title || r.url,
+        url: r.url,
+        snippet: r.description || ''
+      }));
+      return { ok: true, provider, results };
+    }
+
     if (provider === 'tavily') {
       const res = await fetchWithTimeout('https://api.tavily.com/search', {
         method: 'POST',
