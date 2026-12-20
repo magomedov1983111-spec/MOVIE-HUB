@@ -1,0 +1,631 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090711"><meta name="description" content="MOVIE HUB — каталог фильмов, сериалов, мультфильмов и аниме"><title>MOVIE HUB — твой мир кино</title>
+<style>
+:root{--bg:#090711;--panel:#151122;--panel2:#1d1730;--purple:#8b5cf6;--pink:#c084fc;--text:#f7f3ff;--muted:#a9a1ba;--line:#302744;--gold:#f6c76b}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#35205c 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;color:inherit;border:0}header{position:sticky;top:0;z-index:10;background:#0b0913ed;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}.top{max-width:1220px;margin:auto;padding:13px 22px;display:flex;align-items:center;gap:22px}.logo{font-size:22px;font-weight:950;letter-spacing:1.6px;white-space:nowrap}.logo span{color:var(--pink)}nav{display:flex;gap:17px;align-items:center;flex:1;overflow:auto}nav button{background:none;color:var(--muted);white-space:nowrap;padding:8px 0}nav button.active,nav button:hover{color:white}.country{background:#171224;color:white;border:1px solid var(--line);border-radius:10px;padding:9px;max-width:145px}.search{width:min(270px,28vw);background:#ffffff0b;border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:white;outline:none}.wrap{max-width:1220px;margin:auto;padding:25px 22px 100px}.hero{min-height:300px;border:1px solid #ffffff18;border-radius:25px;padding:34px;display:flex;align-items:end;position:relative;overflow:hidden;background:linear-gradient(90deg,#140d25 0%,#1d1037dd 48%,#100b1e66),radial-gradient(circle at 78% 30%,#9b5cff 0,#45206e 22%,#130d20 58%);box-shadow:0 24px 70px #0008}.hero:after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;right:9%;top:-20px;background:linear-gradient(145deg,#d7b4ff55,#6d28d955);filter:blur(2px);box-shadow:0 0 90px #9b5cff55}.hero-content{position:relative;z-index:1;max-width:590px}.eyebrow{color:#d8b8ff;text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:800}h1{font-size:clamp(34px,6vw,58px);line-height:1.02;margin:12px 0}.hero p{color:#d4cce1;max-width:520px}.btn{padding:11px 17px;border-radius:12px;background:linear-gradient(110deg,#8b5cf6,#b65ce7);font-weight:750;box-shadow:0 8px 24px #8b5cf633}.btn:disabled{opacity:.6;cursor:wait}.btn.secondary{background:#ffffff12;border:1px solid #ffffff25;box-shadow:none;margin-left:8px}.section-head{display:flex;justify-content:space-between;align-items:end;margin:29px 0 14px;gap:12px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.pills{display:flex;gap:8px;overflow:auto;padding:2px 0 12px}.pill{padding:8px 13px;border-radius:30px;background:#ffffff0b;border:1px solid var(--line);color:#c9c1d7;white-space:nowrap}.pill.active{background:#8b5cf633;border-color:#a78bfa;color:white}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.toolbar select,.toolbar input{background:#171224;color:white;border:1px solid var(--line);border-radius:10px;padding:9px}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:15px}.movie{min-width:0;background:linear-gradient(180deg,#1b1529,#110e1b);border:1px solid #ffffff12;border-radius:16px;overflow:hidden;transition:.2s;cursor:pointer;display:flex;flex-direction:column}.movie:hover{transform:translateY(-4px);border-color:#9b78e8}.poster{height:235px;position:relative;display:flex;align-items:end;padding:14px;background:linear-gradient(145deg,#30204d,#100b1d);overflow:hidden}.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}.poster:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080611 0%,transparent 75%);z-index:1}.poster b{position:relative;z-index:2;font-size:18px;line-height:1.05;text-shadow:0 2px 8px #000}.rating{position:absolute;z-index:3;top:10px;left:10px;background:#080611cc;border:1px solid #ffffff20;border-radius:7px;padding:4px 7px;font-size:12px;color:var(--gold)}.fav{position:absolute;z-index:4;right:9px;top:9px;background:#080611bb;border:1px solid #ffffff25;border-radius:50%;width:33px;height:33px;font-size:17px}.info{padding:11px 12px 13px;display:flex;flex-direction:column;flex:1}.info strong.movie-title{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info small.movie-meta{color:var(--muted);display:block;margin-top:2px}.panel{background:linear-gradient(145deg,#1a1428,#100d19);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:22px}.studios,.people{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.studio,.person{padding:16px 10px;text-align:center;border-radius:13px;background:#ffffff08;border:1px solid #ffffff12;font-weight:750}.studio small,.person small{display:block;color:var(--muted);font-weight:400}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.feature{padding:17px;border-radius:14px;background:#ffffff08;border:1px solid #ffffff12}.feature p{margin:5px 0 0;color:var(--muted);font-size:13px}.ai-box{display:grid;grid-template-columns:1fr auto;gap:10px}.ai-box textarea{width:100%;min-height:90px;resize:vertical;background:#0d0a16;color:white;border:1px solid var(--line);border-radius:12px;padding:12px}.result{padding:14px;border:1px solid #ffffff15;border-radius:12px;background:#ffffff08;margin-top:12px}.modal{position:fixed;inset:0;background:#05040be8;z-index:30;display:none;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.dialog{width:min(720px,100%);max-height:90vh;overflow:auto;background:#171224;border:1px solid #51406e;border-radius:20px;padding:22px;box-shadow:0 25px 100px #000}.dialog-top{display:flex;justify-content:space-between;gap:12px}.dialog h2{margin:0 0 6px}.close{background:#ffffff12;border-radius:9px;width:34px;height:34px}.detail-poster{width:125px;max-height:190px;object-fit:cover;border-radius:10px;float:left;margin:0 16px 10px 0}.notice{color:#c9bddc;font-size:12px;margin-top:12px}.mobilebar{display:none}footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:12px;margin-top:35px}
+
+/* Floating CINEMA AI assistant */
+#mhChatToggle{position:fixed;right:20px;bottom:20px;z-index:1001;width:62px;height:62px;border-radius:50%;background:linear-gradient(135deg,#9b6cff,#6d35d8);box-shadow:0 10px 35px #0009,0 0 0 1px #ffffff25;display:grid;place-items:center;font-size:27px}
+#mhChat{position:fixed;right:20px;bottom:94px;z-index:1001;width:min(370px,calc(100vw - 28px));height:min(520px,calc(100dvh - 125px));background:#151122;border:1px solid #554078;border-radius:20px;box-shadow:0 18px 60px #000b;display:none;overflow:hidden;flex-direction:column}
+#mhChat.open{display:flex}#mhChatHead{padding:14px 16px;background:linear-gradient(110deg,#35205c,#1b1430);display:flex;align-items:center;gap:10px;border-bottom:1px solid #ffffff18}#mhChatHead strong{flex:1}#mhChatClose{background:#ffffff18;border-radius:9px;padding:5px 10px}#mhChatMessages{padding:14px;overflow:auto;display:flex;flex-direction:column;gap:10px;flex:1} .mh-msg{padding:10px 12px;border-radius:14px;max-width:90%;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}.mh-bot{background:#251b39;align-self:flex-start}.mh-user{background:#633bb0;align-self:flex-end}#mhChatForm{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff18}#mhChatInput{min-width:0;flex:1;background:#0d0a16;color:#fff;border:1px solid #493761;border-radius:12px;padding:10px}#mhChatForm button{background:#8051df;border-radius:12px;padding:0 14px}#mhChatHint{font-size:11px;color:#a9a1ba;padding:0 14px 10px}
+
+.detail-section{clear:both;margin:18px 0;padding:16px;border:1px solid #ffffff16;border-radius:14px;background:#ffffff06}.detail-section h3{margin:0 0 10px;font-size:17px}.detail-section p{margin:8px 0}.detail-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.detail-facts>div{padding:10px;border-radius:10px;background:#ffffff08;min-width:0}.detail-facts small{display:block;color:var(--muted);font-size:11px}.detail-facts b{display:block;margin-top:3px;font-size:13px;overflow-wrap:anywhere}.ai-recommend{border-color:#9b78e877;background:linear-gradient(130deg,#8b5cf622,#c084fc0b)}
+
+.live-search-row{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}
+.live-search-row input{flex:1;min-width:190px;background:#100d19;color:white;border:1px solid var(--line);border-radius:11px;padding:12px}
+.live-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.live-result{display:flex;gap:12px;align-items:flex-start;padding:12px;background:#ffffff08;border:1px solid #ffffff14;border-radius:13px;min-width:0}
+.live-result img{width:72px;height:104px;object-fit:cover;border-radius:8px;background:#30204d}
+.live-result .live-copy{min-width:0;flex:1}
+.live-result strong{display:block;line-height:1.25}
+.live-result p{font-size:12px;color:var(--muted);margin:5px 0}
+.live-credit{font-size:11px;color:var(--muted);margin-top:13px}
+.live-credit a{color:#d8b8ff}
+
+/* MOVIE HUB · platform directory & inline watch block */
+.platform-tools{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}.platform-tools input,.platform-tools select{background:#171522;color:inherit;border:1px solid #383248;border-radius:12px;padding:12px;min-width:0;flex:1}.platform-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.platform-card{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #302b40;background:linear-gradient(145deg,#211c30,#15131e);border-radius:15px;min-width:0}.platform-card img{width:38px;height:38px;object-fit:contain;border-radius:9px;background:#fff;padding:4px}.platform-card strong{display:block;font-size:15px}.platform-card small{display:block;color:#aaa5b7;margin-top:4px}.platform-card a{margin-left:auto;color:#c5a5ff;text-decoration:none;font-size:13px;white-space:nowrap}.platform-card a:hover{text-decoration:underline}.platform-note{font-size:12px;line-height:1.55;color:#aaa5b7;margin-top:16px}
+
+.watch-inline{margin-top:9px;padding-top:9px;border-top:1px solid #302b40;font-size:11.5px;color:#c9c2d6;line-height:1.42;overflow-wrap:anywhere}
+.watch-inline-title{color:#e8dcff;font-weight:700;display:block;margin-bottom:4px}
+.watch-status{color:#f2d69a}
+.watch-ok{color:#a8efc5}
+.watch-platform-item{background:#ffffff07;border:1px solid #ffffff12;border-radius:9px;padding:6px 8px;margin-top:5px}
+.watch-platform-head{display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap}
+.watch-platform-head a{color:#d8b8ff;font-weight:700;text-decoration:none}
+.watch-platform-head a:hover{text-decoration:underline}
+.watch-badge{display:inline-block;padding:2px 6px;border-radius:20px;background:#2a2240;color:#d9c4ff;font-size:10.5px}
+.watch-badge.free{background:#20382e;color:#a8efc5}
+.watch-line{margin-top:3px;color:#cfc7de}
+.watch-line b{color:#f1ebff;font-weight:600}
+.watch-ai-tip{margin-top:6px;padding:6px 8px;border-radius:9px;background:#8b5cf618;border:1px solid #8b5cf640;color:#e5d9ff}
+.watch-meta-row{margin-top:5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:#a9a1ba}
+.watch-meta-row a{color:#c5a5ff;text-decoration:none}
+.watch-inline-actions{margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.watch-mini-btn{background:#ffffff12;border:1px solid #ffffff20;border-radius:8px;padding:4px 8px;font-size:11px;color:#e7dcff}
+.watch-mini-btn:hover{background:#8b5cf633}
+
+/* MOVIE HUB AI · server research console */
+.mh-ai-server-box{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.mh-server-row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mh-server-row input,.mh-server-row select{background:#0d0a16;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;min-width:0}
+.mh-server-row input.grow{flex:1;min-width:190px}
+.mh-status-pill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;font-size:12px;background:#ffffff0d;border:1px solid #ffffff1a}
+.mh-status-pill.online{border-color:#2e7d5b;background:#163327;color:#a8efc5}
+.mh-status-pill.offline{border-color:#664935;background:#291d14;color:#f3cf9c}
+
+@media(max-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.poster{height:210px}.top{gap:12px}.studios,.people{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:680px){.top{padding:11px 14px;flex-wrap:wrap}.logo{font-size:19px}nav{order:3;flex-basis:100%;gap:16px}.search{margin-left:auto;width:42vw}.country{max-width:125px}.wrap{padding:17px 14px 95px}.hero{min-height:270px;padding:22px}.hero:after{right:-70px;opacity:.65}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.poster{height:205px}.section-head h2{font-size:19px}.features{grid-template-columns:1fr}.studios,.people{grid-template-columns:repeat(2,1fr)}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:12;justify-content:space-around;background:#0d0a16f2;border-top:1px solid var(--line);padding:9px 4px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.mobilebar button{background:none;color:var(--muted);font-size:11px}.mobilebar button span{display:block;font-size:19px}.toolbar select{flex:1;min-width:42%}.ai-box{grid-template-columns:1fr}.detail-poster{width:95px}#mhChatToggle{bottom:78px;right:14px;width:54px;height:54px;font-size:24px}#mhChat{bottom:142px;right:14px;height:min(460px,calc(100dvh - 165px))}}
+@media(max-width:620px){.live-search-row .btn{width:100%}.live-results{grid-template-columns:1fr}}
+@media(max-width:600px){.platform-grid{grid-template-columns:1fr}.platform-tools>*{flex-basis:100%}}
+@media(max-width:520px){.detail-facts{grid-template-columns:1fr 1fr}.dialog{padding:15px}}
+</style></head><body><header><div class="top"><div class="logo">MOVIE <span>HUB</span></div><nav id="nav"><button class="active" data-page="home">Главная</button><button data-page="catalog">Каталог</button><button data-page="studios">Студии</button><button data-page="people">Актёры</button><button data-page="platforms">Площадки</button><button data-page="ai">CINEMA AI</button></nav><select id="country" class="country" aria-label="Страна просмотра" title="Страна просмотра"><option value="ru">🇷🇺 Россия</option><option value="ro">🇷🇴 Румыния</option><option value="us">🇺🇸 США</option><option value="gb">🇬🇧 Великобритания</option><option value="de">🇩🇪 Германия</option><option value="fr">🇫🇷 Франция</option><option value="es">🇪🇸 Испания</option><option value="it">🇮🇹 Италия</option><option value="pl">🇵🇱 Польша</option><option value="ua">🇺🇦 Украина</option><option value="jp">🇯🇵 Япония</option></select><input id="search" class="search" placeholder="⌕ Найти фильм..." aria-label="Поиск"></div></header>
+<main class="wrap"><section class="hero"><div class="hero-content"><div class="eyebrow">ТВОЙ ПЕРСОНАЛЬНЫЙ МИР КИНО</div><h1>Истории,<br>которые остаются.</h1><p>Фильмы, сериалы, мультфильмы и аниме в одном каталоге. Ищи, открывай подробности и собирай свою коллекцию.</p><button class="btn" onclick="showPage('catalog')">Открыть каталог</button><button class="btn secondary" onclick="showPage('ai')">CINEMA AI ✦</button></div></section>
+<section class="panel" id="platformsHomeTeaser" style="margin-top:22px;border:1px solid #7655a8;background:linear-gradient(120deg,#241a38,#171522)">
+<div class="section-head" style="margin-top:0"><div><div class="eyebrow">НОВЫЙ РАЗДЕЛ MOVIE HUB</div><h2>🍿 Площадки для просмотра</h2><p class="muted">24 видеосервиса в одном справочнике — российские, международные, европейские и аниме-платформы.</p></div><span class="muted">24 сервиса</span></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px"><span class="pill">Кинопоиск</span><span class="pill">Иви</span><span class="pill">Okko</span><span class="pill">Wink</span><span class="pill">Netflix</span><span class="pill">Prime Video</span><span class="pill">Disney+</span><span class="pill">Crunchyroll</span><span class="pill">MEGOGO</span><span class="pill">MUBI</span></div>
+<button class="btn" type="button" onclick="showPage('platforms')">Открыть все площадки →</button>
+<p class="platform-note">Вся подтверждённая информация о просмотре выводится прямо на карточке автоматически без кнопки «Сравнить». Неподтверждённые данные честно помечаются как неизвестные.</p>
+</section>
+<div class="section-head"><h2 id="catalogTitle">Популярное в MOVIE HUB</h2><span class="muted" id="count"></span></div><div class="pills" id="typePills"><button class="pill active" data-type="all">Всё</button><button class="pill" data-type="movie">Фильмы</button><button class="pill" data-type="series">Сериалы</button><button class="pill" data-type="cartoon">Мультфильмы</button><button class="pill" data-type="anime">Аниме</button></div><div class="toolbar"><select id="genre"><option value="all">Все жанры</option></select><select id="year"><option value="all">Любой год</option></select><select id="studio"><option value="all">Все студии</option></select><select id="sort"><option value="popular">Сначала популярные</option><option value="rating">По рейтингу</option><option value="new">Сначала новые</option></select><button class="pill" onclick="showFavorites()">♡ Избранное</button><button class="pill" onclick="randomMovie()">🎲 Случайный фильм</button></div><section class="panel live-catalog" id="liveCatalogPanel">
+<div class="section-head" style="margin-top:0"><h2>🌐 Поиск в дополнительных каталогах</h2><span class="muted">Живые данные из внешних баз</span></div>
+<p class="muted">Ищи сериалы в TVmaze и аниме в Kitsu. Найденное можно открыть в полной карточке MOVIE HUB и добавить в каталог на время этой сессии.</p>
+<div class="live-search-row"><input id="liveSearchInput" type="search" placeholder="Название сериала или аниме..." aria-label="Поиск во внешних каталогах"><button class="btn" id="liveSearchButton" type="button" onclick="searchLiveCatalog()">Найти в базах</button></div>
+<div class="muted" id="liveSearchStatus" role="status">Внешний поиск запускается только по твоему запросу.</div>
+<div id="liveSearchResults" class="live-results"></div>
+<div class="live-credit">Источники: <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVmaze</a> (сериалы, CC BY-SA) и <a href="https://hummingbird-me.github.io/api-docs/" target="_blank" rel="noopener">Kitsu</a> (аниме). Данные и постеры принадлежат соответствующим источникам.</div>
+</section>
+<div class="grid" id="grid"></div>
+<section class="panel" id="platformsPanel" style="display:none"><div class="section-head" style="margin-top:0"><div><div class="eyebrow">ГДЕ СМОТРЕТЬ</div><h2>Площадки для просмотра</h2><p class="muted">Официальные сервисы, включая бесплатные легальные варианты с рекламой. Доступность зависит от страны и конкретного фильма.</p></div><span class="muted" id="platformCount"></span></div><div class="platform-tools"><input id="platformSearch" type="search" placeholder="Найти площадку…" aria-label="Поиск площадки" oninput="renderPlatforms()"><select id="platformKind" aria-label="Тип площадки" onchange="renderPlatforms()"><option value="all">Все категории</option><option value="ru">Российские сервисы</option><option value="global">Международные сервисы</option><option value="anime">Аниме</option><option value="free">Бесплатные легальные сервисы</option><option value="europe">Европейские и региональные</option></select></div><div class="platform-grid" id="platformGrid"></div><p class="platform-note">Важно: сервис в справочнике не означает, что конкретный фильм доступен в нём. Бесплатные каталоги и библиотеки различаются по странам. Качество, озвучка и субтитры нужно сверять на странице фильма у самого сервиса.</p></section><section class="panel" id="studiosPanel"><div class="section-head" style="margin-top:0"><h2>Кино-студии</h2><span class="muted">Большие миры кино</span></div><div class="studios" id="studios"></div></section>
+<section class="panel" id="peoplePanel"><div class="section-head" style="margin-top:0"><h2>Актёры и режиссёры</h2><span class="muted">Найди знакомые имена</span></div><div class="people" id="people"></div></section>
+<section class="panel" id="aiPanel"><div class="section-head" style="margin-top:0"><h2>✦ CINEMA AI</h2><span class="muted">Подбор по настроению и исследователь</span></div><p class="muted">Опиши, что хочется посмотреть — помощник подберёт варианты из каталога MOVIE HUB. Ниже можно подключить отдельный серверный исследователь <b>MOVIE HUB AI</b>.</p><div class="ai-box"><textarea id="aiPrompt" placeholder="Например: хочу умную фантастику, космос и неожиданный сюжет..."></textarea><button class="btn" onclick="recommend()">Подобрать кино</button></div><div id="aiResults"></div>
+<div class="mh-ai-server-box">
+  <div class="section-head" style="margin:0 0 8px">
+    <h3 style="margin:0">🔬 MOVIE HUB AI · Серверный исследователь</h3>
+    <span id="mhServerStatus" class="mh-status-pill offline">⚪ Проверяем сервер…</span>
+  </div>
+  <p class="muted" style="margin:6px 0 10px">Серверная часть ищет сведения в открытом интернете, сверяет площадки для выбранной страны и честно помечает неподтверждённые факты. API-ключи хранятся только на сервере.</p>
+  <div class="mh-server-row">
+    <input id="mhApiBaseInput" class="grow" type="url" placeholder="Адрес сервера, например http://localhost:3000" aria-label="Адрес сервера MOVIE HUB AI">
+    <button class="pill" type="button" onclick="saveApiBase()">Подключить сервер</button>
+  </div>
+  <div class="mh-server-row">
+    <input id="mhResearchTitle" class="grow" placeholder="Название фильма или сериала для проверки..." aria-label="Название для проверки">
+    <input id="mhResearchYear" style="width:95px" type="number" placeholder="Год" aria-label="Год">
+    <button class="btn" id="mhResearchBtn" type="button" onclick="runServerResearch(false)">Проверить (тест)</button>
+    <button class="pill" id="mhResearchSaveBtn" type="button" onclick="runServerResearch(true)">Проверить и на карточки</button>
+  </div>
+  <div id="mhResearchOutput" class="muted" style="margin-top:10px">Пока не запускалось. Нажми «Проверить (тест)», чтобы увидеть отчёт исследователя с источниками.</div>
+</div>
+</section>
+<section class="panel"><div class="section-head" style="margin-top:0"><h2>Твоя коллекция</h2></div><div class="features"><div class="feature"><strong>♡ Избранное</strong><p>Сохраняй понравившиеся фильмы на этом устройстве.</p></div><div class="feature"><strong>⌕ Умный каталог</strong><p>Поиск по названию, жанру, году и студии.</p></div><div class="feature"><strong>▶ Просмотр</strong><p>Ссылки ведут на легальные площадки. Своих видеофайлов и пиратских копий нет.</p></div></div></section><footer>© MOVIE HUB · Международный каталог. Страна выбирается вручную и влияет на проверку площадок просмотра. Сведения с площадок сопровождаются источником и датой проверки.</footer></main>
+<div class="mobilebar"><button onclick="showPage('home')"><span>⌂</span>Главная</button><button onclick="showPage('catalog')"><span>▣</span>Каталог</button><button onclick="showPage('studios')"><span>✦</span>Студии</button><button onclick="showPage('ai')"><span>◈</span>AI</button><button onclick="showFavorites()"><span>♡</span>Избранное</button></div>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="dialog"><div class="dialog-top"><div><div class="eyebrow">MOVIE HUB · КАРТОЧКА</div><h2 id="modalTitle"></h2><div class="muted" id="modalMeta"></div></div><button class="close" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const data=[{"t": "Интерстеллар", "y": 2014, "k": "movie", "g": "Фантастика", "r": 8.7, "d": "Команда исследователей отправляется за пределы нашей галактики в поисках нового дома для человечества.", "studio": "Paramount Pictures", "director": "Кристофер Нолан", "cast": "Мэттью Макконахи, Энн Хэтэуэй", "poster": "https://www.newdvdreleasedates.com/images/posters/large/interstellar-2014-08.jpg", "c": "#30204d"}, {"t": "Дюна: Часть вторая", "y": 2024, "k": "movie", "g": "Фантастика", "r": 8.5, "d": "Пол Атрейдес объединяется с фременами и продолжает путь к своей судьбе.", "studio": "Warner Bros.", "director": "Дени Вильнёв", "cast": "Тимоти Шаламе, Зендея", "poster": "https://miro.medium.com/v2/resize%3Afit%3A1400/1%2AaV3DAzoKvBNg9S2UK6VMlw.jpeg", "c": "#30204d"}, {"t": "Аркейн", "y": 2024, "k": "series", "g": "Драма", "r": 9.0, "d": "История сестёр Вай и Джинкс на фоне конфликта Пилтовера и Заун.", "studio": "Fortiche / Riot Games", "director": "Паскаль Шаррю", "cast": "Хейли Стайнфелд, Элла Пернелл", "poster": "https://nerdsloveart.com/wp-content/uploads/2021/12/1-1280x1897.jpg", "c": "#30204d"}, {"t": "Человек-паук: Через вселенные", "y": 2023, "k": "cartoon", "g": "Анимация", "r": 8.6, "d": "Майлз Моралес встречает героев из множества параллельных вселенных.", "studio": "Sony Pictures Animation", "director": "Жуакин душ Сантуш", "cast": "Шамеик Мур, Хейли Стайнфелд", "poster": "https://pixieposters.co.uk/cdn/shop/files/spiderman_14_-gigapixel-standard-height-2480px.jpg?v=1714059878", "c": "#30204d"}, {"t": "Унесённые призраками", "y": 2001, "k": "anime", "g": "Приключения", "r": 8.6, "d": "Девочка попадает в загадочный мир духов и пытается спасти родителей.", "studio": "Studio Ghibli", "director": "Хаяо Миядзаки", "cast": "Руми Хиираги, Мию Ирино", "poster": "https://filmartgallery.com/cdn/shop/files/Spirited-Away-Vintage-Movie-Poster-Original.jpg?v=1738907137", "c": "#30204d"}, {"t": "Начало", "y": 2010, "k": "movie", "g": "Фантастика", "r": 8.8, "d": "Команда специалистов проникает в сны, чтобы совершить почти невозможное.", "studio": "Warner Bros.", "director": "Кристофер Нолан", "cast": "Леонардо ДиКаприо, Джозеф Гордон-Левитт", "poster": "https://www.originalfilmart.com/cdn/shop/products/inception_2010_original_film_art_b7dd1f8a-242f-44ac-917f-220972bfe6f7_1200x.jpg?v=1618884901", "c": "#30204d"}, {"t": "Мандалорец", "y": 2023, "k": "series", "g": "Приключения", "r": 8.4, "d": "Одинокий охотник за головами путешествует по далёким уголкам галактики.", "studio": "Lucasfilm / Disney", "director": "Джон Фавро", "cast": "Педро Паскаль, Джина Карано", "poster": "https://lumiere-a.akamaihd.net/v1/images/themandalorian_s3_compilation_keyart_v5_lg_6187fb9d.jpeg?region=0%2C0%2C1688%2C2500", "c": "#30204d"}, {"t": "Клаус", "y": 2019, "k": "cartoon", "g": "Комедия", "r": 8.2, "d": "Необычная дружба меняет холодный город и рождает красивую легенду.", "studio": "The SPA Studios / Netflix", "director": "Серхио Паблос", "cast": "Джейсон Шварцман, Джей Кей Симмонс", "poster": "https://m.media-amazon.com/images/M/MV5BOWUzNDA2NjUtMDY0OC00YWJhLTk1ZjEtNzViNWNhZGJmMjA0XkEyXkFqcGc%40._V1_.jpg", "c": "#30204d"}, {"t": "Твоё имя", "y": 2016, "k": "anime", "g": "Драма", "r": 8.4, "d": "Двое подростков загадочным образом начинают меняться телами.", "studio": "CoMix Wave Films", "director": "Макото Синкай", "cast": "Рюноскэ Камики, Моне Камисираиси", "poster": "https://m.media-amazon.com/images/M/MV5BM2M4MTAwMDQtNTA3Zi00OWVkLTg3MDItMDMzNGY3YjE5YWMzXkEyXkFqcGc%40._V1_.jpg", "c": "#30204d"}, {"t": "Оппенгеймер", "y": 2023, "k": "movie", "g": "Драма", "r": 8.3, "d": "История учёного и сложного морального выбора, изменившего мир.", "studio": "Universal Pictures", "director": "Кристофер Нолан", "cast": "Киллиан Мёрфи, Эмили Блант", "poster": "https://images.squarespace-cdn.com/content/v1/521dec4de4b0912f523f3b56/1690552749395-C4CVBJM74S0V0PZ010XV/oppenheimer-poster.jpg?format=2500w", "c": "#30204d"}, {"t": "Матрица", "y": 1999, "k": "movie", "g": "Фантастика", "r": 8.7, "d": "Хакер узнаёт, что привычная реальность скрывает грандиозную иллюзию.", "studio": "Warner Bros.", "director": "Лана и Лилли Вачовски", "cast": "Киану Ривз, Кэрри-Энн Мосс", "poster": "", "c": "#30204d"}, {"t": "Тёмный рыцарь", "y": 2008, "k": "movie", "g": "Боевик", "r": 9.0, "d": "Бэтмен сталкивается с противником, который испытывает город на прочность.", "studio": "Warner Bros.", "director": "Кристофер Нолан", "cast": "Кристиан Бэйл, Хит Леджер", "poster": "", "c": "#30204d"}, {"t": "Парк Юрского периода", "y": 1993, "k": "movie", "g": "Приключения", "r": 8.2, "d": "Учёные и гости оказываются в парке, где ожили динозавры.", "studio": "Universal Pictures", "director": "Стивен Спилберг", "cast": "Сэм Нилл, Лора Дерн", "poster": "", "c": "#30204d"}, {"t": "Побег из Шоушенка", "y": 1994, "k": "movie", "g": "Драма", "r": 9.3, "d": "История надежды и дружбы за стенами суровой тюрьмы.", "studio": "Castle Rock Entertainment", "director": "Фрэнк Дарабонт", "cast": "Тим Роббинс, Морган Фриман", "poster": "", "c": "#30204d"}, {"t": "Одержимость", "y": 2014, "k": "movie", "g": "Драма", "r": 8.5, "d": "Молодой барабанщик стремится к совершенству под руководством жёсткого преподавателя.", "studio": "Sony Pictures Classics", "director": "Дэмьен Шазелл", "cast": "Майлз Теллер, Дж. К. Симмонс", "poster": "", "c": "#30204d"}, {"t": "Крёстный отец", "y": 1972, "k": "movie", "g": "Драма", "r": 9.2, "d": "Семейная сага о власти, верности и цене криминального наследия.", "studio": "Paramount Pictures", "director": "Фрэнсис Форд Коппола", "cast": "Марлон Брандо, Аль Пачино", "poster": "", "c": "#30204d"}, {"t": "Форрест Гамп", "y": 1994, "k": "movie", "g": "Драма", "r": 8.8, "d": "Необычная жизнь доброго человека проходит на фоне событий истории.", "studio": "Paramount Pictures", "director": "Роберт Земекис", "cast": "Том Хэнкс, Робин Райт", "poster": "", "c": "#30204d"}, {"t": "Гладиатор", "y": 2000, "k": "movie", "g": "Боевик", "r": 8.5, "d": "Полководец теряет всё и выходит на арену ради справедливости.", "studio": "DreamWorks Pictures", "director": "Ридли Скотт", "cast": "Рассел Кроу, Хоакин Феникс", "poster": "", "c": "#30204d"}, {"t": "Безумный Макс: Дорога ярости", "y": 2015, "k": "movie", "g": "Боевик", "r": 8.1, "d": "Погоня через пустыню превращается в борьбу за свободу.", "studio": "Warner Bros.", "director": "Джордж Миллер", "cast": "Том Харди, Шарлиз Терон", "poster": "", "c": "#30204d"}, {"t": "Бегущий по лезвию 2049", "y": 2017, "k": "movie", "g": "Фантастика", "r": 8.0, "d": "Офицер раскрывает тайну, способную изменить устройство общества.", "studio": "Warner Bros.", "director": "Дени Вильнёв", "cast": "Райан Гослинг, Харрисон Форд", "poster": "", "c": "#30204d"}, {"t": "Прибытие", "y": 2016, "k": "movie", "g": "Фантастика", "r": 7.9, "d": "Лингвист пытается понять язык загадочных посетителей Земли.", "studio": "Paramount Pictures", "director": "Дени Вильнёв", "cast": "Эми Адамс, Джереми Реннер", "poster": "", "c": "#30204d"}, {"t": "Грань будущего", "y": 2014, "k": "movie", "g": "Фантастика", "r": 7.9, "d": "Солдат снова и снова переживает один и тот же бой.", "studio": "Warner Bros.", "director": "Даг Лайман", "cast": "Том Круз, Эмили Блант", "poster": "", "c": "#30204d"}, {"t": "Очень странные дела", "y": 2025, "k": "series", "g": "Фантастика", "r": 8.7, "d": "Друзья сталкиваются с тайнами маленького города и другого измерения.", "studio": "Netflix", "director": "Братья Даффер", "cast": "Милли Бобби Браун, Финн Вулфхард", "poster": "", "c": "#30204d"}, {"t": "Во все тяжкие", "y": 2013, "k": "series", "g": "Драма", "r": 9.5, "d": "Учитель химии принимает опасное решение, которое меняет его жизнь.", "studio": "Sony Pictures Television", "director": "Винс Гиллиган", "cast": "Брайан Крэнстон, Аарон Пол", "poster": "", "c": "#30204d"}, {"t": "Игра престолов", "y": 2019, "k": "series", "g": "Фэнтези", "r": 9.2, "d": "Дома Вестероса борются за власть и выживание.", "studio": "HBO", "director": "Дэвид Бениофф, Д. Б. Уайсс", "cast": "Эмилия Кларк, Питер Динклэйдж", "poster": "", "c": "#30204d"}, {"t": "Чернобыль", "y": 2019, "k": "series", "g": "Драма", "r": 9.3, "d": "Драматическая история аварии и людей, пытавшихся остановить её последствия.", "studio": "HBO / Sky", "director": "Йохан Ренк", "cast": "Джаред Харрис, Стеллан Скарсгард", "poster": "", "c": "#30204d"}, {"t": "Одни из нас", "y": 2025, "k": "series", "g": "Драма", "r": 8.7, "d": "Путешествие через опасный мир после глобальной катастрофы.", "studio": "HBO", "director": "Крейг Мэйзин", "cast": "Педро Паскаль, Белла Рамзи", "poster": "", "c": "#30204d"}, {"t": "Шерлок", "y": 2017, "k": "series", "g": "Детектив", "r": 9.1, "d": "Современный Шерлок Холмс расследует загадочные преступления Лондона.", "studio": "BBC", "director": "Марк Гэтисс, Стивен Моффат", "cast": "Бенедикт Камбербэтч, Мартин Фриман", "poster": "", "c": "#30204d"}, {"t": "Офис", "y": 2013, "k": "series", "g": "Комедия", "r": 9.0, "d": "Повседневная жизнь сотрудников офиса превращается в комедию наблюдений.", "studio": "NBC", "director": "Грег Дэниелс", "cast": "Стив Карелл, Джон Красински", "poster": "", "c": "#30204d"}, {"t": "Корона", "y": 2023, "k": "series", "g": "Драма", "r": 8.6, "d": "История правления Елизаветы II и перемен в британской монархии.", "studio": "Netflix", "director": "Питер Морган", "cast": "Имельда Стонтон, Элизабет Дебики", "poster": "", "c": "#30204d"}, {"t": "Тайна Коко", "y": 2017, "k": "cartoon", "g": "Анимация", "r": 8.4, "d": "Мальчик отправляется в удивительное путешествие в мир предков.", "studio": "Pixar / Disney", "director": "Ли Анкрич", "cast": "Энтони Гонсалес, Гаэль Гарсиа Берналь", "poster": "", "c": "#30204d"}, {"t": "Головоломка 2", "y": 2024, "k": "cartoon", "g": "Анимация", "r": 7.6, "d": "В голове Райли появляются новые эмоции и новые испытания взросления.", "studio": "Pixar / Disney", "director": "Келси Манн", "cast": "Эми Полер, Майя Хоук", "poster": "", "c": "#30204d"}, {"t": "ВАЛЛ·И", "y": 2008, "k": "cartoon", "g": "Фантастика", "r": 8.4, "d": "Одинокий робот находит смысл жизни и отправляется в космос.", "studio": "Pixar / Disney", "director": "Эндрю Стэнтон", "cast": "Бен Бёртт, Элисса Найт", "poster": "", "c": "#30204d"}, {"t": "Как приручить дракона", "y": 2010, "k": "cartoon", "g": "Приключения", "r": 8.1, "d": "Юный викинг заводит дружбу с драконом и меняет свой мир.", "studio": "DreamWorks Animation", "director": "Дин ДеБлуа", "cast": "Джей Барушель, Америка Феррера", "poster": "", "c": "#30204d"}, {"t": "Зверополис", "y": 2016, "k": "cartoon", "g": "Комедия", "r": 8.0, "d": "Кролик-полицейский и хитрый лис раскрывают большое дело.", "studio": "Walt Disney Animation", "director": "Байрон Ховард", "cast": "Джиннифер Гудвин, Джейсон Бейтман", "poster": "", "c": "#30204d"}, {"t": "Рататуй", "y": 2007, "k": "cartoon", "g": "Комедия", "r": 8.1, "d": "Крыса с тонким вкусом мечтает стать поваром в Париже.", "studio": "Pixar", "director": "Брэд Бёрд", "cast": "Паттон Освальт, Лу Романо", "poster": "", "c": "#30204d"}, {"t": "Принцесса Мононоке", "y": 1997, "k": "anime", "g": "Приключения", "r": 8.3, "d": "Юный воин оказывается между лесными богами и людьми.", "studio": "Studio Ghibli", "director": "Хаяо Миядзаки", "cast": "Юдзи Мацуда, Ёрико Хонго", "poster": "", "c": "#30204d"}, {"t": "Мой сосед Тоторо", "y": 1988, "k": "anime", "g": "Приключения", "r": 8.1, "d": "Сёстры знакомятся с добрыми духами леса.", "studio": "Studio Ghibli", "director": "Хаяо Миядзаки", "cast": "Норико Хидака, Тика Сакамото", "poster": "", "c": "#30204d"}, {"t": "Атака титанов", "y": 2023, "k": "anime", "g": "Боевик", "r": 9.1, "d": "Люди пытаются выжить за стенами, защищающими их от титанов.", "studio": "MAPPA", "director": "Юитиро Хаяси", "cast": "Юки Кадзи, Юи Исикава", "poster": "", "c": "#30204d"}, {"t": "Клинок, рассекающий демонов", "y": 2024, "k": "anime", "g": "Боевик", "r": 8.6, "d": "Тандзиро вступает в отряд охотников на демонов ради спасения сестры.", "studio": "ufotable", "director": "Харуо Сотодзаки", "cast": "Нацуки Ханаэ, Акари Кито", "poster": "", "c": "#30204d"}, {"t": "Магическая битва", "y": 2023, "k": "anime", "g": "Фэнтези", "r": 8.5, "d": "Студент вступает в мир проклятий и опасных магических битв.", "studio": "MAPPA", "director": "Сунху Пак", "cast": "Дзюнъя Эноки, Юма Утида", "poster": "", "c": "#30204d"}];
+
+const mhPlatforms=[
+{name:'Кинопоиск',kind:'ru',label:'Кино и сериалы',url:'https://www.kinopoisk.ru/',domain:'kinopoisk.ru'},
+{name:'Иви',kind:'ru',label:'Кино и сериалы',url:'https://www.ivi.ru/',domain:'ivi.ru'},
+{name:'Okko',kind:'ru',label:'Кино и сериалы',url:'https://okko.tv/',domain:'okko.tv'},
+{name:'Wink',kind:'ru',label:'Кино, сериалы и ТВ',url:'https://wink.ru/',domain:'wink.ru'},
+{name:'START',kind:'ru',label:'Оригинальные сериалы и кино',url:'https://start.ru/',domain:'start.ru'},
+{name:'KION',kind:'ru',label:'Кино и сериалы',url:'https://kion.ru/',domain:'kion.ru'},
+{name:'PREMIER',kind:'ru',label:'Сериалы и шоу',url:'https://premier.one/',domain:'premier.one'},
+{name:'Amediateka',kind:'ru',label:'Сериалы и кино',url:'https://amediateka.ru/',domain:'amediateka.ru'},
+{name:'Netflix',kind:'global',label:'Международный стриминг',url:'https://www.netflix.com/',domain:'netflix.com'},
+{name:'Prime Video',kind:'global',label:'Международный стриминг',url:'https://www.primevideo.com/',domain:'primevideo.com'},
+{name:'Disney+',kind:'global',label:'Кино, сериалы и анимация',url:'https://www.disneyplus.com/',domain:'disneyplus.com'},
+{name:'Max',kind:'global',label:'Кино и сериалы',url:'https://www.max.com/',domain:'max.com'},
+{name:'Apple TV+',kind:'global',label:'Оригинальные фильмы и сериалы',url:'https://tv.apple.com/',domain:'tv.apple.com'},
+{name:'Paramount+',kind:'global',label:'Кино и сериалы',url:'https://www.paramountplus.com/',domain:'paramountplus.com'},
+{name:'Peacock',kind:'global',label:'Кино и сериалы',url:'https://www.peacocktv.com/',domain:'peacocktv.com'},
+{name:'Crunchyroll',kind:'anime',label:'Аниме',url:'https://www.crunchyroll.com/',domain:'crunchyroll.com'},
+{name:'HIDIVE',kind:'anime',label:'Аниме',url:'https://www.hidive.com/',domain:'hidive.com'},
+{name:'MEGOGO',kind:'europe',label:'Региональный видеосервис',url:'https://megogo.net/',domain:'megogo.net'},
+{name:'SkyShowtime',kind:'europe',label:'Европейский стриминг',url:'https://www.skyshowtime.com/',domain:'skyshowtime.com'},
+{name:'MUBI',kind:'europe',label:'Авторское и фестивальное кино',url:'https://mubi.com/',domain:'mubi.com'},
+{name:'Plex',kind:'free',label:'Бесплатное кино и ТВ с рекламой · каталог зависит от страны',url:'https://www.plex.tv/watch-free/',domain:'plex.tv'},
+{name:'Pluto TV',kind:'free',label:'Бесплатные каналы и фильмы с рекламой · доступность по стране',url:'https://pluto.tv/',domain:'pluto.tv'},
+{name:'Rakuten TV Free',kind:'free',label:'Бесплатный контент с рекламой · доступность по стране',url:'https://www.rakuten.tv/',domain:'rakuten.tv'},
+{name:'YouTube — официальные фильмы',kind:'free',label:'Бесплатные фильмы от официальных правообладателей и каналов',url:'https://www.youtube.com/movies',domain:'youtube.com'}
+];
+
+let activeType='all',query='',favorites=JSON.parse(localStorage.getItem('mh-favs')||'[]'),favoriteOnly=false;
+const $=id=>document.getElementById(id),grid=$('grid');
+const countryNames={ru:'Россия',ro:'Румыния',us:'США',gb:'Великобритания',de:'Германия',fr:'Франция',es:'Испания',it:'Италия',pl:'Польша',ua:'Украина',jp:'Япония'};
+const savedCountry=localStorage.getItem('mh-country');
+if(savedCountry&&countryNames[savedCountry])$('country').value=savedCountry;
+
+const typeLabel=k=>({movie:'Фильм',series:'Сериал',cartoon:'Мультфильм',anime:'Аниме'}[k]||k);
+function mhEscape(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+function mhSafeUrl(u){try{const p=new URL(String(u||''));return(p.protocol==='http:'||p.protocol==='https:')?p.href:'';}catch{return '';}}
+function mhStripHtml(value){const node=document.createElement('div');node.innerHTML=value||'';return(node.textContent||node.innerText||'').trim();}
+function mhYear(date){return date&&/^\d{4}/.test(date)?Number(date.slice(0,4)):new Date().getFullYear();}
+
+// База знаний MOVIE HUB AI (кэш на устройстве + данные от сервера)
+let mhWatchCache={};
+try{mhWatchCache=JSON.parse(localStorage.getItem('mh-ai-watch')||'{}');}catch{mhWatchCache={};}
+let mhServerInfo={online:false,searchProvider:'none',llmProvider:'none'};
+const mhDefaultApi=location.protocol.startsWith('http')?location.origin:'http://localhost:3000';
+let mhApiBase=(localStorage.getItem('mh-api-base')||mhDefaultApi).replace(/\/+$/,'');
+$('mhApiBaseInput').value=mhApiBase;
+
+function watchKey(title,country){return String(title||'').trim().toLowerCase()+'::'+String(country||'ru').toLowerCase();}
+function saveWatchCache(){try{localStorage.setItem('mh-ai-watch',JSON.stringify(mhWatchCache));}catch{}}
+function formatCheckDate(iso){
+  if(!iso)return 'не проверялось';
+  try{return new Date(iso).toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});}
+  catch{return String(iso);}
+}
+function accessLabel(list){
+  if(!Array.isArray(list)||!list.length)return 'способ не подтверждён';
+  const map={subscription:'Подписка',rent:'Аренда',buy:'Покупка',free_with_ads:'Бесплатно с рекламой',free:'Бесплатно'};
+  return list.map(v=>map[v]||v).join(', ');
+}
+function listOrUnknown(v,fallback='не подтверждено'){
+  if(Array.isArray(v))return v.length?v.join(', '):fallback;
+  return(v&&String(v).trim())?String(v):fallback;
+}
+
+$('country').addEventListener('change',e=>{
+  localStorage.setItem('mh-country',e.target.value);
+  render();
+  if(window.currentMovie)openMovie(window.currentMovie);
+});
+
+function initFilters(){
+  ['genre','year','studio'].forEach(id=>{$(id).length=1;});
+  [...new Set(data.map(x=>x.g))].sort().forEach(v=>$('genre').add(new Option(v,v)));
+  [...new Set(data.map(x=>x.y))].sort((a,b)=>b-a).forEach(v=>$('year').add(new Option(v,v)));
+  [...new Set(data.map(x=>x.studio))].sort().forEach(v=>$('studio').add(new Option(v,v)));
+}
+
+function renderWatchInline(x,country){
+  const countryName=countryNames[country]||country;
+  const entry=mhWatchCache[watchKey(x.t,country)];
+  const justWatchUrl='https://www.justwatch.com/'+encodeURIComponent(country)+'/search?q='+encodeURIComponent(x.t);
+  const checkBtn=mhServerInfo.online
+    ? `<button class="watch-mini-btn" type="button" data-title="${mhEscape(x.t)}" onclick="event.stopPropagation();checkCardViaServer(this.dataset.title,this)">↻ Проверить AI</button>`
+    : '';
+
+  if(!entry){
+    return `<div class="watch-inline">
+      <span class="watch-inline-title">📺 Где смотреть · ${mhEscape(countryName)}</span>
+      <span class="watch-status">Площадки: не подтверждено</span>
+      <div class="watch-line"><b>Способ / цена:</b> не подтверждено · <b>Бесплатно:</b> не подтверждено</div>
+      <div class="watch-line"><b>Качество:</b> не подтверждено · <b>Озвучка:</b> не подтверждена · <b>Субтитры:</b> не подтверждены</div>
+      <div class="watch-line"><b>✦ Совет CINEMA AI:</b> ждём подтверждённых данных от источников (догадки не показываем).</div>
+      <div class="watch-meta-row">
+        <span>Проверка: не проводилась</span>
+        <a href="${justWatchUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">JustWatch ↗</a>
+        ${checkBtn}
+      </div>
+    </div>`;
+  }
+
+  const platforms=Array.isArray(entry.platforms)?entry.platforms:[];
+  const platformsHtml=platforms.length
+    ? platforms.map(p=>{
+        const safeUrl=mhSafeUrl(p.url);
+        const safeSrc=mhSafeUrl(p.sourceUrl);
+        const availText=p.available===true?'Доступно':(p.available===false?'Не найдено':'Наличие уточняется');
+        const freeBadge=p.freeWatch===true?'<span class="watch-badge free">Бесплатно</span>':'';
+        const pricePart=p.priceText&&p.priceText!=='не подтверждено'?p.priceText:'цена не подтверждена';
+        const srcLink=safeSrc?`<a href="${safeSrc}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">источник ↗</a>`:'источник не указан';
+        return `<div class="watch-platform-item">
+          <div class="watch-platform-head">
+            ${safeUrl?`<a href="${safeUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${mhEscape(p.name||'Площадка')} ↗</a>`:`<b>${mhEscape(p.name||'Площадка')}</b>`}
+            <span><span class="watch-badge">${mhEscape(availText)}</span>${freeBadge}</span>
+          </div>
+          <div class="watch-line"><b>Просмотр:</b> ${mhEscape(accessLabel(p.accessTypes))} (${mhEscape(pricePart)})</div>
+          <div class="watch-line"><b>Качество:</b> ${mhEscape(listOrUnknown(p.quality))}</div>
+          <div class="watch-line"><b>Озвучка:</b> ${mhEscape(listOrUnknown(p.audio))} · <b>Субтитры:</b> ${mhEscape(listOrUnknown(p.subtitles))}</div>
+          <div class="watch-meta-row"><span>${srcLink}</span></div>
+        </div>`;
+      }).join('')
+    : `<div class="watch-status">Подтверждённых площадок для «${mhEscape(countryName)}» пока нет.</div>
+       <div class="watch-line"><b>Качество:</b> не подтверждено · <b>Озвучка:</b> не подтверждена · <b>Субтитры:</b> не подтверждены</div>`;
+
+  const aiTip=entry.aiRecommendation||'Нет подтверждённых площадок для уверенного совета.';
+  return `<div class="watch-inline">
+    <span class="watch-inline-title">📺 Где смотреть · ${mhEscape(countryName)}</span>
+    ${platformsHtml}
+    <div class="watch-ai-tip"><b>✦ Совет CINEMA AI:</b> ${mhEscape(aiTip)}</div>
+    <div class="watch-meta-row">
+      <span>Проверено: ${mhEscape(formatCheckDate(entry.checkedAt))}</span>
+      <a href="${justWatchUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">JustWatch ↗</a>
+      ${checkBtn}
+    </div>
+  </div>`;
+}
+
+function render(){
+  const country=$('country').value;
+  let arr=data.filter(x=>(activeType==='all'||x.k===activeType)&&(!query||[x.t,x.g,x.studio,x.cast,x.director].join(' ').toLowerCase().includes(query.toLowerCase()))&&($('genre').value==='all'||x.g===$('genre').value)&&($('year').value==='all'||String(x.y)===$('year').value)&&($('studio').value==='all'||x.studio===$('studio').value)&&(!favoriteOnly||favorites.includes(x.t)));
+  let s=$('sort').value;
+  if(s==='rating')arr.sort((a,b)=>b.r-a.r);
+  if(s==='new')arr.sort((a,b)=>b.y-a.y);
+  $('count').textContent=arr.length+' из '+data.length+' произведений';
+  grid.innerHTML=arr.map(x=>{
+    const safePoster=mhSafeUrl(x.poster);
+    const titleEsc=mhEscape(x.t);
+    return `<article class="movie" data-title="${titleEsc}" onclick="openMovie(this.dataset.title)"><div class="poster">${safePoster?`<img src="${safePoster}" alt="Постер: ${titleEsc}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="rating">★ ${Number(x.r||0).toFixed(1)}</span><button class="fav" type="button" aria-label="В избранное" data-title="${titleEsc}" onclick="event.stopPropagation();toggleFav(this.dataset.title)">${favorites.includes(x.t)?'♥':'♡'}</button><b>${titleEsc}</b></div><div class="info"><strong class="movie-title">${titleEsc}</strong><small class="movie-meta">${mhEscape(x.y)} · ${mhEscape(typeLabel(x.k))} · ${mhEscape(x.g)}</small>${renderWatchInline(x,country)}</div></article>`;
+  }).join('')||'<p class="muted">Ничего не найдено. Измени запрос или фильтры.</p>';
+}
+
+function toggleFav(t){favorites=favorites.includes(t)?favorites.filter(x=>x!==t):[...favorites,t];localStorage.setItem('mh-favs',JSON.stringify(favorites));render();}
+
+function openMovie(t){
+  let x=data.find(a=>a.t===t);
+  if(!x)return;
+  window.currentMovie=t;
+  let country=$('country').value;
+  let watchUrl='https://www.justwatch.com/'+encodeURIComponent(country)+'/search?q='+encodeURIComponent(x.t);
+  let releaseText=x.releaseDate||(x.y?'Год выхода: '+x.y:'Дата выхода уточняется');
+  let releaseStatus=x.statusText||(x.y?(x.y<=new Date().getFullYear()?'Уже вышел':'Ожидается'):'Статус уточняется');
+  let countryName=countryNames[country]||'выбранной стране';
+  let titleEsc=mhEscape(x.t);
+  let safePoster=mhSafeUrl(x.poster);
+  let entry=mhWatchCache[watchKey(x.t,country)];
+
+  $('modalTitle').textContent=x.t;
+  $('modalMeta').textContent=`${x.y} · ${typeLabel(x.k)} · ${x.g} · ★ ${Number(x.r||0).toFixed(1)}`;
+
+  let watchDetailHtml='';
+  if(entry&&Array.isArray(entry.platforms)&&entry.platforms.length){
+    watchDetailHtml=entry.platforms.map(p=>{
+      const pUrl=mhSafeUrl(p.url);
+      const sUrl=mhSafeUrl(p.sourceUrl);
+      return `<div class="watch-platform-item" style="margin-top:8px;padding:10px">
+        <div class="watch-platform-head">
+          ${pUrl?`<a href="${pUrl}" target="_blank" rel="noopener noreferrer">${mhEscape(p.name)} ↗</a>`:`<b>${mhEscape(p.name)}</b>`}
+          <span><span class="watch-badge">${p.available===true?'Доступно':p.available===false?'Не найдено':'Уточняется'}</span>${p.freeWatch===true?'<span class="watch-badge free">Бесплатно</span>':''}</span>
+        </div>
+        <div class="detail-facts" style="margin-top:8px">
+          <div><small>Способ и цена</small><b>${mhEscape(accessLabel(p.accessTypes))} · ${mhEscape(p.priceText||'цена не подтверждена')}</b></div>
+          <div><small>Качество видео</small><b>${mhEscape(listOrUnknown(p.quality))}</b></div>
+          <div><small>Озвучка / аудио</small><b>${mhEscape(listOrUnknown(p.audio))}</b></div>
+          <div><small>Субтитры</small><b>${mhEscape(listOrUnknown(p.subtitles))}</b></div>
+        </div>
+        ${sUrl?`<p class="notice">Источник: <a style="color:#d8b8ff" href="${sUrl}" target="_blank" rel="noopener noreferrer">${sUrl}</a></p>`:''}
+      </div>`;
+    }).join('')+`<p class="notice">Дата последней проверки: ${mhEscape(formatCheckDate(entry.checkedAt))} · Достоверность: ${mhEscape(entry.confidence||'не указана')}</p>`;
+  }else{
+    watchDetailHtml=`<div class="detail-facts watch-facts">
+      <div><small>Площадки</small><b>Пока не подтверждены</b></div>
+      <div><small>Способ / цена</small><b>Пока не подтверждено</b></div>
+      <div><small>Качество видео</small><b>Пока не подтверждено</b></div>
+      <div><small>Озвучка и субтитры</small><b>Пока не подтверждено</b></div>
+    </div>`;
+  }
+
+  let recText=entry?.aiRecommendation||'CINEMA AI советует сначала получить подтверждённые данные по стране просмотра. Пока источники не подтвердили тарифы, качество и дорожки — MOVIE HUB не выдаёт догадки за факты.';
+  let serverCheckAction=mhServerInfo.online
+    ? `<button class="btn secondary" type="button" data-title="${titleEsc}" onclick="checkModalViaServer(this.dataset.title,this)">Проверить через MOVIE HUB AI</button>`
+    : '';
+
+  $('modalBody').innerHTML=`${safePoster?`<img class="detail-poster" src="${safePoster}" alt="Официальный постер ${titleEsc}" onerror="this.style.display='none'">`:''}
+    <section class="detail-section"><h3>🎬 О фильме</h3><p>${mhEscape(x.d)}</p>
+      <div class="detail-facts">
+        <div><small>Премьера / выход</small><b>${mhEscape(releaseText)}</b></div>
+        <div><small>Статус</small><b>${mhEscape(releaseStatus)}</b></div>
+        <div><small>Тип</small><b>${mhEscape(typeLabel(x.k))}</b></div>
+        <div><small>Жанр</small><b>${mhEscape(x.g)}</b></div>
+        <div><small>Рейтинг каталога</small><b>★ ${Number(x.r||0).toFixed(1)} / 10</b></div>
+        <div><small>Студия / телеканал</small><b>${mhEscape(x.studio||'Нет данных')}</b></div>
+        ${x.runtime?`<div><small>Продолжительность</small><b>${mhEscape(x.runtime)} мин.</b></div>`:''}
+        ${x.episodes?`<div><small>Эпизоды</small><b>${mhEscape(x.episodes)}</b></div>`:''}
+        ${x.age?`<div><small>Возрастной рейтинг</small><b>${mhEscape(x.age)}</b></div>`:''}
+        ${x.source?`<div><small>Источник данных</small><b>${mhEscape(x.source)}</b></div>`:''}
+      </div>
+    </section>
+    <section class="detail-section"><h3>🎭 Создатели и актёры</h3><p><b>Режиссёр:</b> ${mhEscape(x.director||'Нет данных')}</p><p><b>В ролях:</b> ${mhEscape(x.cast||'Нет данных')}</p></section>
+    <section class="detail-section"><h3>📺 Где посмотреть · ${mhEscape(countryName)}</h3>
+      <p>Легальные площадки, подписки, аренда, покупка и бесплатные варианты в выбранной стране.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <a class="btn" style="display:inline-block;text-decoration:none;color:white" href="${watchUrl}" target="_blank" rel="noopener noreferrer">Проверить в JustWatch ↗</a>
+        ${serverCheckAction}
+      </div>
+      ${watchDetailHtml}
+      <p class="notice">Важно: наличие 4K, Full HD, озвучки и субтитров зависит от страны, тарифа и релиза. Пока факт не подтверждён источником, MOVIE HUB его не обещает.</p>
+    </section>
+    <section class="detail-section ai-recommend"><h3>✦ Совет CINEMA AI</h3><p>${mhEscape(recText)}</p><button class="pill" type="button" data-title="${titleEsc}" onclick="suggestSimilarFromModal(this.dataset.title)">Подобрать похожее кино</button></section>
+    <button class="btn" type="button" data-title="${titleEsc}" onclick="toggleFav(this.dataset.title);openMovie(this.dataset.title)">${favorites.includes(x.t)?'♥ В избранном':'♡ В избранное'}</button>`;
+  $('modal').classList.add('show');
+}
+
+function suggestSimilarFromModal(title){
+  document.getElementById('aiPrompt').value='Подбери похожие произведения на «'+title+'»';
+  closeModal();
+  showPage('ai');
+  recommend();
+}
+function closeModal(){$('modal').classList.remove('show');}
+
+function showPage(p){
+  favoriteOnly=false;activeType='all';
+  $('catalogTitle').textContent=({home:'Популярное в MOVIE HUB',catalog:'Полный каталог',studios:'Каталог по студиям',people:'Актёры и режиссёры',ai:'CINEMA AI'}[p]||'Каталог');
+  if(p==='studios')$('studiosPanel').scrollIntoView({behavior:'smooth'});
+  else if(p==='people')$('peoplePanel').scrollIntoView({behavior:'smooth'});
+  else if(p==='ai')$('aiPanel').scrollIntoView({behavior:'smooth'});
+  else $('catalogTitle').scrollIntoView({behavior:'smooth'});
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  document.querySelectorAll('#typePills button').forEach(b=>b.classList.toggle('active',b.dataset.type==='all'));
+  render();
+}
+const mhOriginalShowPage=showPage;
+showPage=function(page){
+  if(page==='platforms'){
+    document.getElementById('platformsHomeTeaser').style.display='none';
+    document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page==='platforms'));
+    document.querySelectorAll('main .wrap > section, main .wrap > .grid, main .wrap > .section-head, main .wrap > .pills, main .wrap > .toolbar').forEach(el=>{
+      if(el.id==='platformsPanel'){el.style.display='block';}
+      else if(el.id==='studiosPanel'||el.id==='peoplePanel'||el.id==='aiPanel'||el.id==='liveCatalogPanel'||el.id==='grid'||el.classList.contains('hero')||el.classList.contains('section-head')||el.classList.contains('pills')||el.classList.contains('toolbar')){el.style.display='none';}
+    });
+    renderPlatforms();
+    window.scrollTo({top:0,behavior:'smooth'});
+    return;
+  }
+  document.getElementById('platformsPanel').style.display='none';
+  document.getElementById('platformsHomeTeaser').style.display='';
+  document.querySelectorAll('main .wrap > section, main .wrap > .grid, main .wrap > .section-head, main .wrap > .pills, main .wrap > .toolbar').forEach(el=>{
+    if(el!==document.getElementById('platformsPanel'))el.style.display='';
+  });
+  mhOriginalShowPage(page);
+};
+
+function showFavorites(){favoriteOnly=true;activeType='all';$('catalogTitle').textContent='Моё избранное';render();$('catalogTitle').scrollIntoView({behavior:'smooth'});}
+function randomMovie(){let pool=data.filter(x=>activeType==='all'||x.k===activeType);if(!pool.length)pool=data;openMovie(pool[Math.floor(Math.random()*pool.length)].t);}
+
+function recommend(){
+  let q=$('aiPrompt').value.toLowerCase();
+  if(!q.trim()){$('aiResults').innerHTML='<p class="muted">Напиши пару слов о том, что хочется посмотреть.</p>';return;}
+  let words=q.split(/[^а-яёa-z0-9]+/).filter(w=>w.length>3);
+  let scored=data.map(x=>({x,score:words.reduce((n,w)=>n+([x.t,x.g,x.d,x.studio].join(' ').toLowerCase().includes(w)?1:0),0)})).sort((a,b)=>b.score-a.score);
+  let found=scored.filter(z=>z.score>0).slice(0,5);
+  if(!found.length)found=data.filter(x=>q.includes('аниме')?x.k==='anime':q.includes('сериал')?x.k==='series':q.includes('мульт')?x.k==='cartoon':x.k==='movie').slice(0,5).map(x=>({x}));
+  $('aiResults').innerHTML=found.map(z=>`<div class="result"><b>${mhEscape(z.x.t)}</b> · ★ ${Number(z.x.r||0).toFixed(1)}<p class="muted">${mhEscape(z.x.d)}</p><button class="pill" type="button" data-title="${mhEscape(z.x.t)}" onclick="openMovie(this.dataset.title)">Подробнее</button></div>`).join('');
+}
+
+function makePeople(){
+  $('people').innerHTML='';
+  let map=new Map();
+  data.forEach(x=>String(x.cast||'').split(', ').filter(Boolean).forEach(p=>{if(!map.has(p))map.set(p,[]);map.get(p).push(x.t);}));
+  [...map.entries()].slice(0,20).forEach(([p,works])=>{
+    let b=document.createElement('button');
+    b.className='person';
+    b.innerHTML=`${mhEscape(p)}<small>${works.length} в каталоге</small>`;
+    b.onclick=()=>{query=p;$('search').value=p;render();$('catalogTitle').textContent='Фильмография: '+p;$('catalogTitle').scrollIntoView({behavior:'smooth'});};
+    $('people').appendChild(b);
+  });
+}
+
+function makeStudios(){
+  $('studios').innerHTML='';
+  let map=new Map();
+  data.forEach(x=>{const st=x.studio||'Не указано';map.set(st,(map.get(st)||0)+1);});
+  [...map.entries()].sort((a,b)=>b[1]-a[1]).forEach(([s,n])=>{
+    let b=document.createElement('button');
+    b.className='studio';
+    b.innerHTML=`${mhEscape(s)}<small>${n} произведений</small>`;
+    b.onclick=()=>{$('studio').value=s;favoriteOnly=false;render();$('catalogTitle').textContent=s;$('catalogTitle').scrollIntoView({behavior:'smooth'});};
+    $('studios').appendChild(b);
+  });
+}
+
+document.querySelectorAll('#typePills button').forEach(b=>b.onclick=()=>{activeType=b.dataset.type;favoriteOnly=false;document.querySelectorAll('#typePills button').forEach(z=>z.classList.toggle('active',z===b));render();});
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('search').addEventListener('input',e=>{query=e.target.value;favoriteOnly=false;render();});
+['genre','year','studio','sort'].forEach(id=>$(id).addEventListener('change',render));
+initFilters();makePeople();makeStudios();render();
+
+// Живой поиск: TVmaze для сериалов и Kitsu для аниме (без TMDB).
+function mhLiveCard(item){
+  const poster=mhSafeUrl(item.poster);
+  const safePosterHtml=poster?`<img src="${poster}" alt="Постер ${mhEscape(item.t)}" loading="lazy" onerror="this.style.display='none'">`:'';
+  return `<article class="live-result">${safePosterHtml}<div class="live-copy"><strong>${mhEscape(item.t)}</strong><p>${mhEscape(item.y||'Год неизвестен')} · ${mhEscape(typeLabel(item.k))} · ${item.r?('★ '+Number(item.r).toFixed(1)):'оценка не указана'}</p><p>${mhEscape((item.d||'Описание не предоставлено').slice(0,150))}</p><button class="pill" type="button" data-live-id="${mhEscape(item._liveId)}" onclick="openLiveItem(this.dataset.liveId)">Открыть карточку</button></div></article>`;
+}
+window.mhLiveItems={};
+function openLiveItem(id){
+  const item=window.mhLiveItems[id];if(!item)return;
+  let existing=data.find(x=>x._liveId===id);
+  if(!existing){data.unshift(item);existing=item;initFilters();makePeople();makeStudios();render();}
+  openMovie(existing.t);
+}
+async function searchLiveCatalog(){
+  const q=$('liveSearchInput').value.trim();if(!q){$('liveSearchStatus').textContent='Введи название сериала или аниме.';return;}
+  const btn=$('liveSearchButton');btn.disabled=true;btn.textContent='Ищем…';
+  $('liveSearchStatus').textContent='Обращаемся к внешним каталогам…';$('liveSearchResults').innerHTML='';
+  const jobs=[
+    fetch('https://api.tvmaze.com/search/shows?q='+encodeURIComponent(q)).then(r=>{if(!r.ok)throw Error('TVmaze HTTP '+r.status);return r.json();}).then(rows=>rows.slice(0,8).map(({show})=>{
+      const id='tvmaze-'+show.id,genres=(show.genres||[]).slice(0,3).join(', ')||'Жанр не указан';
+      const item={_liveId:id,t:show.name,y:mhYear(show.premiered),releaseDate:show.premiered||'Дата премьеры не указана',statusText:show.status||'Статус неизвестен',k:'series',g:genres,r:show.rating?.average?Number(Number(show.rating.average).toFixed(1)):0,d:mhStripHtml(show.summary)||'Описание не предоставлено TVmaze.',studio:show.network?.name||show.webChannel?.name||'Не указано',director:'Нет данных в краткой выдаче',cast:'Открой источник для полного состава',poster:show.image?.original||show.image?.medium||'',runtime:show.averageRuntime||show.runtime||0,source:'TVmaze',sourceUrl:show.url,age:'Не указано'};
+      window.mhLiveItems[id]=item;
+      fetch('https://api.tvmaze.com/shows/'+show.id+'?embed=cast').then(r=>r.ok?r.json():null).then(full=>{if(full?._embedded?.cast?.length){item.cast=full._embedded.cast.slice(0,12).map(c=>c.person?.name).filter(Boolean).join(', ');}}).catch(()=>{});
+      return item;
+    })),
+    fetch('https://kitsu.io/api/edge/anime?filter[text]='+encodeURIComponent(q)+'&page[limit]=8&sort=-userCount',{headers:{Accept:'application/vnd.api+json'}}).then(r=>{if(!r.ok)throw Error('Kitsu HTTP '+r.status);return r.json();}).then(json=>(json.data||[]).map(a=>{
+      const at=a.attributes||{},id='kitsu-'+a.id,poster=at.posterImage?.original||at.posterImage?.large||at.posterImage?.medium||'';
+      const item={_liveId:id,t:at.canonicalTitle||at.titles?.en||at.titles?.en_jp||'Без названия',y:mhYear(at.startDate),releaseDate:at.startDate||'Дата премьеры не указана',statusText:at.status||'Статус неизвестен',k:'anime',g:'Аниме',r:at.averageRating?Number((Number(at.averageRating)/10).toFixed(1)):0,d:at.synopsis||'Описание не предоставлено Kitsu.',studio:'Нет данных в краткой выдаче',director:'Нет данных в краткой выдаче',cast:'Нет данных в краткой выдаче',poster,episodes:at.episodeCount||0,age:at.ageRating||'Не указано',source:'Kitsu',sourceUrl:'https://kitsu.io/anime/'+(at.slug||a.id)};
+      window.mhLiveItems[id]=item;return item;
+    }))
+  ];
+  const settled=await Promise.allSettled(jobs);let results=[];let errors=[];
+  settled.forEach((result,i)=>{if(result.status==='fulfilled')results.push(...result.value);else errors.push(i===0?'TVmaze':'Kitsu');});
+  const unique=[...new Map(results.map(x=>[x._liveId,x])).values()];
+  $('liveSearchResults').innerHTML=unique.map(mhLiveCard).join('');
+  $('liveSearchStatus').textContent=unique.length?`Найдено: ${unique.length}. Сериалы — TVmaze, аниме — Kitsu.`:(errors.length?'Не удалось получить результаты от '+errors.join(' и ')+'. Проверь подключение и попробуй позже.':'Ничего не найдено. Попробуй другое написание.');
+  btn.disabled=false;btn.textContent='Найти в базах';
+}
+$('liveSearchInput')?.addEventListener('keydown',e=>{if(e.key==='Enter')searchLiveCatalog();});
+
+// Интеграция с отдельным серверным MOVIE HUB AI
+async function checkServerHealth(){
+  const badge=$('mhServerStatus');
+  try{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),2500);
+    const res=await fetch(mhApiBase+'/api/health',{signal:ctrl.signal});
+    clearTimeout(timer);
+    if(!res.ok)throw Error('HTTP '+res.status);
+    const info=await res.json();
+    mhServerInfo={online:true,searchProvider:info.searchProvider||'none',llmProvider:info.llmProvider||'none',recordsCount:info.recordsCount||0};
+    badge.className='mh-status-pill online';
+    badge.textContent=`🟢 Сервер подключён · Поиск: ${mhServerInfo.searchProvider} · ИИ: ${mhServerInfo.llmProvider} · В базе: ${mhServerInfo.recordsCount}`;
+    await loadServerWatchAll();
+    render();
+  }catch{
+    mhServerInfo={online:false,searchProvider:'none',llmProvider:'none'};
+    badge.className='mh-status-pill offline';
+    badge.textContent='⚪ Сервер MOVIE HUB AI не подключён (работает автономный каталог)';
+  }
+}
+
+async function loadServerWatchAll(){
+  if(!mhServerInfo.online)return;
+  try{
+    const res=await fetch(mhApiBase+'/api/watch-all');
+    if(!res.ok)return;
+    const payload=await res.json();
+    if(payload&&payload.records&&typeof payload.records==='object'){
+      Object.assign(mhWatchCache,payload.records);
+      saveWatchCache();
+    }
+  }catch{}
+}
+
+function saveApiBase(){
+  const val=($('mhApiBaseInput').value||'').trim().replace(/\/+$/,'');
+  if(!val)return;
+  mhApiBase=val;
+  localStorage.setItem('mh-api-base',mhApiBase);
+  checkServerHealth();
+}
+
+async function callResearchApi({title,year,type,country,save}){
+  const res=await fetch(mhApiBase+'/api/research',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({title,year,type,country,save})
+  });
+  const payload=await res.json();
+  if(!res.ok)throw Error(payload.error||('HTTP '+res.status));
+  return payload;
+}
+
+async function checkCardViaServer(title,btn){
+  const item=data.find(x=>x.t===title);
+  const country=$('country').value;
+  if(btn){btn.disabled=true;btn.textContent='Проверяем…';}
+  try{
+    const record=await callResearchApi({title,year:item?.y||null,type:item?.k||'movie',country,save:true});
+    mhWatchCache[watchKey(title,country)]=record;
+    saveWatchCache();
+    render();
+  }catch(err){
+    if(btn){btn.disabled=false;btn.textContent='Ошибка сервера';}
+  }
+}
+
+async function checkModalViaServer(title,btn){
+  const item=data.find(x=>x.t===title);
+  const country=$('country').value;
+  if(btn){btn.disabled=true;btn.textContent='Ищем по источникам…';}
+  try{
+    const record=await callResearchApi({title,year:item?.y||null,type:item?.k||'movie',country,save:true});
+    mhWatchCache[watchKey(title,country)]=record;
+    saveWatchCache();
+    render();
+    openMovie(title);
+  }catch(err){
+    if(btn){btn.disabled=false;btn.textContent='Не удалось проверить';}
+  }
+}
+
+async function runServerResearch(saveToCards){
+  const title=$('mhResearchTitle').value.trim();
+  const yearRaw=$('mhResearchYear').value.trim();
+  const country=$('country').value;
+  const out=$('mhResearchOutput');
+  if(!title){out.innerHTML='<p class="muted">Введи название фильма или сериала.</p>';return;}
+  if(!mhServerInfo.online){out.innerHTML='<p class="watch-status">Сервер MOVIE HUB AI сейчас не запущен или не подключён. Запусти <code>server.js</code> и нажми «Подключить сервер».</p>';return;}
+  const b1=$('mhResearchBtn'),b2=$('mhResearchSaveBtn');
+  b1.disabled=true;b2.disabled=true;
+  out.innerHTML='<p class="muted">Координатор запустил исследователей… Проверяем открытые базы и площадки для страны «'+mhEscape(countryNames[country]||country)+'».</p>';
+  try{
+    const rec=await callResearchApi({title,year:yearRaw?Number(yearRaw):null,country,save:saveToCards});
+    if(saveToCards){
+      mhWatchCache[watchKey(title,country)]=rec;
+      saveWatchCache();
+      render();
+    }
+    const warnHtml=rec.warnings?.length?`<p class="watch-status"><b>Замечания:</b> ${rec.warnings.map(mhEscape).join('; ')}</p>`:'';
+    const platHtml=(rec.platforms||[]).length
+      ? rec.platforms.map(p=>`<div class="watch-platform-item"><b>${mhEscape(p.name)}</b> · ${mhEscape(accessLabel(p.accessTypes))} · ${mhEscape(p.priceText||'цена не подтверждена')}<br><small>Качество: ${mhEscape(listOrUnknown(p.quality))} | Озвучка: ${mhEscape(listOrUnknown(p.audio))} | Субтитры: ${mhEscape(listOrUnknown(p.subtitles))}</small></div>`).join('')
+      : '<p class="watch-status">Подтверждённых площадок не найдено (либо не подключены поисковый/ИИ-ключи на сервере).</p>';
+    const srcHtml=(rec.sources||[]).slice(0,5).map(s=>mhSafeUrl(s.url)?`<li><a style="color:#d8b8ff" href="${mhSafeUrl(s.url)}" target="_blank" rel="noopener noreferrer">${mhEscape(s.title||s.url)}</a></li>`:'').join('');
+    out.innerHTML=`<div class="result">
+      <b>${mhEscape(rec.title)}</b> (${mhEscape(countryNames[rec.country]||rec.country)}) · Достоверность: <b>${mhEscape(rec.confidence)}</b><br>
+      <small class="muted">Дата проверки: ${mhEscape(formatCheckDate(rec.checkedAt))} · ${saveToCards?'Сохранено на карточки':'Тестовый режим (без записи на карточки)'}</small>
+      ${warnHtml}
+      <div style="margin-top:8px">${platHtml}</div>
+      <div class="watch-ai-tip" style="margin-top:8px"><b>✦ Вывод CINEMA AI:</b> ${mhEscape(rec.aiRecommendation||'Нет данных')}</div>
+      ${srcHtml?`<details style="margin-top:8px"><summary style="cursor:pointer;color:#d8b8ff">Проверенные источники (${rec.sources.length})</summary><ul style="margin:6px 0 0 18px;padding:0">${srcHtml}</ul></details>`:''}
+    </div>`;
+  }catch(err){
+    out.innerHTML='<p class="watch-status">Ошибка запроса: '+mhEscape(err.message)+'</p>';
+  }finally{
+    b1.disabled=false;b2.disabled=false;
+  }
+}
+
+// Плавающий помощник CINEMA AI (всегда доступен; работает локально и с сервером)
+function mhChatAdd(text,who='bot'){const box=document.getElementById('mhChatMessages');const el=document.createElement('div');el.className='mh-msg '+(who==='user'?'mh-user':'mh-bot');el.textContent=text;box.appendChild(el);box.scrollTop=box.scrollHeight;}
+function mhChatReply(q){
+  const t=q.toLowerCase();
+  if(/привет|здравств|хай/.test(t))return 'Привет! 🍿 Я CINEMA AI. Могу помочь найти фильм в каталоге MOVIE HUB или подобрать кино по настроению.';
+  const exact=data.find(x=>t.includes(x.t.toLowerCase())||x.t.toLowerCase().includes(t));
+  if(exact)return `${exact.t} (${exact.y})\n★ ${exact.r} · ${typeLabel(exact.k)} · ${exact.g}\n\n${exact.d}\n\nОткрой карточку, чтобы увидеть подробности и данные о просмотре для выбранной страны.`;
+  let words=t.split(/[^а-яёa-z0-9]+/).filter(w=>w.length>3);
+  let matches=data.map(x=>({x,score:words.reduce((n,w)=>n+([x.t,x.g,x.d,x.studio,x.cast].join(' ').toLowerCase().includes(w)?1:0),0)})).filter(z=>z.score>0).sort((a,b)=>b.score-a.score).slice(0,4);
+  if(matches.length)return 'Вот что нашёл в каталоге по твоему запросу:\n'+matches.map(z=>`• ${z.x.t} (${z.x.y}) — ★ ${z.x.r}`).join('\n')+'\n\nНажми на фильм в каталоге, чтобы открыть полную карточку.';
+  if(/совет|посмотр|фильм|кино|аниме|сериал/.test(t)){
+    let pool=data.filter(x=>/аниме/.test(t)?x.k==='anime':/сериал/.test(t)?x.k==='series':/мульт/.test(t)?x.k==='cartoon':true).sort((a,b)=>b.r-a.r).slice(0,4);
+    return 'Могу предложить из нашего каталога:\n'+pool.map(x=>`• ${x.t} (${x.y}) — ★ ${x.r}`).join('\n')+'\n\nРасскажи жанр или настроение — подберу точнее.';
+  }
+  return 'Пока я отвечаю по локальному каталогу MOVIE HUB. Попробуй написать название, жанр или настроение. Если подключить сервер MOVIE HUB AI с ИИ-ключом, смогу отвечать свободнее и по базе проверенных площадок.';
+}
+async function mhChatSend(e){
+  e.preventDefault();
+  const input=document.getElementById('mhChatInput');
+  const q=input.value.trim();if(!q)return;
+  mhChatAdd(q,'user');input.value='';
+  if(mhServerInfo.online&&mhServerInfo.llmProvider!=='none'){
+    try{
+      const res=await fetch(mhApiBase+'/api/chat',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({message:q,country:$('country').value})
+      });
+      if(res.ok){
+        const payload=await res.json();
+        if(payload&&payload.reply){mhChatAdd(payload.reply,'bot');return;}
+      }
+    }catch{}
+  }
+  setTimeout(()=>mhChatAdd(mhChatReply(q)),120);
+}
+function mhChatToggle(){const panel=document.getElementById('mhChat');panel.classList.toggle('open');if(panel.classList.contains('open'))document.getElementById('mhChatInput').focus();}
+
+function renderPlatforms(){
+  const grid=document.getElementById('platformGrid');if(!grid)return;
+  const q=(document.getElementById('platformSearch')?.value||'').trim().toLowerCase();
+  const kind=document.getElementById('platformKind')?.value||'all';
+  const items=mhPlatforms.filter(x=>(kind==='all'||x.kind===kind)&&(x.name+' '+x.label).toLowerCase().includes(q));
+  document.getElementById('platformCount').textContent=items.length+' из '+mhPlatforms.length+' сервисов';
+  grid.innerHTML=items.map(x=>`<article class="platform-card"><img src="https://www.google.com/s2/favicons?domain=${x.domain}&sz=64" alt="" loading="lazy" onerror="this.style.display='none'"><div><strong>${mhEscape(x.name)}</strong><small>${mhEscape(x.label)}</small></div><a href="${x.url}" target="_blank" rel="noopener noreferrer">Открыть ↗</a></article>`).join('')||'<p class="muted">Ничего не найдено. Попробуй другое название.</p>';
+}
+
+checkServerHealth();
+</script>
+<button id="mhChatToggle" aria-label="Открыть CINEMA AI" title="Спросить CINEMA AI" onclick="mhChatToggle()">✦</button>
+<section id="mhChat" aria-label="Чат CINEMA AI"><div id="mhChatHead"><span style="font-size:22px">✦</span><strong>CINEMA AI</strong><button id="mhChatClose" onclick="mhChatToggle()" aria-label="Закрыть чат">✕</button></div><div id="mhChatMessages"><div class="mh-msg mh-bot">Привет! Я всегда рядом 😊 Спроси о фильме или попроси подобрать кино.</div></div><div id="mhChatHint">Быстрый помощник MOVIE HUB · автоподключение к серверу</div><form id="mhChatForm" onsubmit="mhChatSend(event)"><input id="mhChatInput" autocomplete="off" placeholder="Спроси что-нибудь..." aria-label="Сообщение CINEMA AI"><button type="submit">➤</button></form></section>
+</body></html>
